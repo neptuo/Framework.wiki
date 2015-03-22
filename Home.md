@@ -1,0 +1,16 @@
+This repository contains base framework libraries which are used as mscorlib extensions.
+
+* [Activators](Neptuo.Activators)
+* [AppServices](Neptuo.AppServices)
+* [Behaviors](Neptuo.Behaviors)
+* [Bootstrap](Neptuo.Bootstrap)
+* [Compilers](Neptuo.Compilers)
+* [Converters](Neptuo.Converters)
+* [DomainModels](Neptuo.DomainModels)
+* [FeatureModels](Neptuo.FeatureModels)
+* [FileSystems](Neptuo.FileSystems)
+* [Migrations](Neptuo.Migrations)
+* [Pipelines](Neptuo.Pipelines)
+* [PresentationModels](Neptuo.PresentationModels)
+* [StateMachines](Neptuo.StateMachines)
+* [Tokens](Neptuo.Tokens)
