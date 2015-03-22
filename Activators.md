@@ -73,3 +73,31 @@ Beside this binding to the concretely named scope, other supported lifetimes are
 * AnyScope, single instance in every scope (independently of the name).
 
 **Registering services**
+
+For creating type mappings, `IDependencyContainer` defines method `Map` which takes three parameters:
+* requiredType (`Type`), type we want to map
+* lifetime (`DependencyLifetime`), lifetime we want to bind instances in.
+* target (`object`), resolution target.
+
+The third parameter is little bit complicated and possible values for it are based on implementation. The design goal for defining this parameter as `object`  is that it can be uses full to provide ability to register target object in different ways. In `Unity` implementation of dependency container, there are these supported targets:
+* `IActivator<object>`, create instances of `requiredType` by this activator. But lifetime is managed by the container, so activator is called only when we need to create instance.
+* `Type`, type which extends `requiredType` and is passed to the underlaying unity container to create instance of.
+* `object`, instance of `requiredType`. Using this registration, you create singletons (from container, where the instance is registered).
+
+All this is hidden by extension methods, so typical registrations looks this way:
+
+```C#
+
+IDependencyContainer dependencyContainer = CreateDependencyContainer();
+
+dependencyContainer
+    .Map<IHelloService>().InAnyScope().ToType<HiService>()
+    .Map<IMessageWriter>().InNamedScope("Request").ToActivator(new ConsoleWriterActivator())
+    .Map<Presenter>().InTransient().ToSelf();
+
+```
+
+From the example:
+* `IHelloService` has single instance in every scope and instance created from implementation type `HiService`.
+* `IMessageWriter` has single instance in scope named _Request_ and this instance is shared for all scopes created from this scope ('Single instance per HTTP request', if scope 'Request' is created when HTTP request processing starts).
+* `Presenter` has instance for every resolution and is created from 'self' (mapping to self type).
