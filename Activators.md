@@ -64,6 +64,12 @@ Beside providing instances, `IDependencyProvider` has one more ability. This abi
 Lifetimes of services inside dependency container are based on scopes used in the application. Every scope takes it's name. 
 * In the composition root, we typically create _Root_ scope. 
 * When HTTP request starts, scope named _Request_ is typically created.
-* When view processing start, scope named _ViewProcessing_
+* When view processing starts (from _Request_ scope), scope named _ViewProcessing_ can be created.
+
+And services can be bound to these scopes, so we can for e.g. register service to have one instance for every scope _Request_. This service can't be resolved from _Root_ scope and will have one instance in _Request_ and this instance will be shared in all _ViewProcessing_ scopes created from this _Request_ scope.
+
+Beside this binding to the concretely named scope, other supported lifetimes are
+* Transient, new instance for every resolve.
+* AnyScope, single instance in every scope (independently of the name).
 
 **Registering services**
