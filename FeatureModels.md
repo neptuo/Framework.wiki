@@ -20,6 +20,14 @@ public void HandleRequest(IHttpContext httpContext)
 
 There are two implementations of `IFeatureModel` for two main use-cases shipped with the library.
 
+Beside `TryWith` method, you can use `With` extension in case when you require that feature and want to throw exception, if such feature it not supported (by the feature model).
+
+```C#
+
+// If IWebSocketContext is not supported by httpContext, exception is thrown.
+IWebSocketContext webSocketContext = httpContext.With<IWebSocketContext>();
+```
+
 ### Use-case 1: Single object casting.
 
 Class `ObjectFeatureModel` provides feature-list based on implemented interfaces of single object (passed-in in the constructor), so implementation creates tiny wrap of casting object using `as` operator and testing whether target object is or is not `null`.
