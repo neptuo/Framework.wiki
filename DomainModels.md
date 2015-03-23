@@ -42,6 +42,47 @@ public void Handle(ConfirmReservationCommand command)
     eventDispatcher.Publish(new ReservationConfirmed(command.ReservationKey));
 }
 
+```
 
+**Example edit page for CRUD domain model**
+
+Domain models can be also in CRUD scenario. In these situations, we can implement generic page/controller for editing model.
+
+```C#
+
+public class EditController<TDomainModel, TKey> : Controller
+{
+    private readonly IRepository<TDomainModel, TKey> repository;
+
+    public EditController(IRepository<TDomainModel, TKey> repository)
+    {
+        Ensure.NotNull(repository, "repository");
+        this.repository = repository;
+    }
+    
+    public ActionResult Edit(TKey key)
+    {
+        TDomainModel model = repository.Find(key);
+        if (model == null)
+            return View("NotFound", key);
+
+        //TODO: Use optional overridable method for mapping domain model to edit view model.        
+        return View(model);
+    }
+
+    [HttpPost]
+    public ActionResult Edit(TDomainModel model)
+    {
+        if (ModelState.IsValid)
+        {
+            repository.Save(model);
+            return RedirectToAction("Edit", model.Key);
+        }
+
+        return View(model);
+    }
+}
 
 ```
+
+With such edit controller, we must implement only the views (which are specific for each domain model).
