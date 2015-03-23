@@ -1,4 +1,4 @@
-**Compilers** are abstractions for simple configuration and execution of compiler inside application. They are used by components for generating and compiling source code into .dll and also by [SharpKit](http://www.sharpkit.net) C# to JavaScript compiler.
+**Compilers** are abstractions for simple configuration and execution of compiler inside application. They are used by components for generating and compiling source code into .dll and also by [SharpKit](http://sharpkit.net/) C# to JavaScript compiler.
 
 ### CompilerFactory
 
