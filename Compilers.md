@@ -49,3 +49,5 @@ This compiler enables generating JavaScript from C# code. It requires installati
 
 * _Plugins_ of type `SharpKitPluginCollection` to add plugins executed during JavaScript compiler execution.
 * _TempDirectory_ of type `string` to store temp files.
+
+Result of executing this compiler is translated C# code into JavaScript.
