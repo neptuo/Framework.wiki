@@ -6,6 +6,34 @@ Entry point for compilers is class `CompilerFactory`. Creating instance of this 
 
 Configuration is based on `IKeyValueCollection` and using extension methods there are provided constants for setting and reading values from it. Each configuration has default value and is completely optional.
 
+```C#
+
+// Create compiler and configure factory.
+CompilerFactory factory = new CompilerFactory();
+factory.References().AddDirectory("References");
+
+// Create desired compiler from factory.
+IDynamicCompiler compiler = factory.CreateDynamic();
+
+// Prepare source code.
+string sourceCode = "public class Test { public void Run() { System.Console.WriteLine(\"Hello, World!\"); } }";
+
+// Execute compilation.
+Assembly assembly;
+ICompilerResult result = compiler.FromSourceCode(sourceCode, out assembly);
+
+// Process result.
+if (result.IsSuccess)
+{
+    //TODO: Load type, create instance, execute method.
+} 
+else 
+{
+    //TODO: Print errors.
+}
+
+```
+
 **IStaticCompiler &amp; IDynamicCompiler**
 
 Two compilers shipped with the library are `IStaticCompiler` and `IDynamicCompiler`. Both supports compilation from file, from `CodeCompileUnit` and from source code in variable. The difference is that `IStaticCompiler` creates assembly on the harddrive, whereas `IDynamicCompiler` creates in-memory asssembly that is returned.
