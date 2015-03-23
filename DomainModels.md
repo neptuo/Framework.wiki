@@ -11,3 +11,35 @@ Interface `IKey` abstract values that uniquely identifier instance of domain mod
 Domain models are designed for editing values (and optionaly showing detail of single item). With this in mind, repositories typically supports two actions, loading instance by key, and saving/creating existing/new instance. 
 
 For these purposes, there are designed to generic interfaces, one for reading only (`IReadOnlyRepository`), and one with supported for saving changes (`IRepository` which extends `IReadOnlyRepository`). These interfaces takes as generic arguments type of domain model and type of key.
+
+**Example repository usage**
+
+This example shows how use domain repository and model to execute command (in terms of CQRS). Command handler at first loads domain model/aggregate, executes action and stores model back to the repository.
+
+```C#
+
+private readonly IRepository<Reservation, Int32Key> repository;
+private readonly IEventDispatcher eventDispatcher;
+
+public ConfirmReservationCommandHandler(IRepository<Reservation, Int32Key> repository, IEventDispatcher eventDispatcher) 
+{
+    Ensure.NotNull(repository, "repository");
+    Ensure.NotNull(eventDispatcher, "eventDispatcher");
+    this.repository = repository;
+    this.eventDispatcher = eventDispatcher;
+}
+
+public void Handle(ConfirmReservationCommand command)
+{
+    Reservation reservation = repository.Find(command.ReservationKey);
+    if(reservation == null)
+        eventDispatcher.Publish(new ReservationNotFoundEvent(command.ReservationKey));
+
+    reservation.Confirm();
+    repository.Save(reservation);
+    eventDispatcher.Publish(new ReservationConfirmed(command.ReservationKey));
+}
+
+
+
+```
