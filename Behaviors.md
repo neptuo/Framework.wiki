@@ -46,7 +46,7 @@ public class BackgroundService : ILoggerAware
 
 Like with interfaces, attribute provider works almost the same way. The only difference is that the source type is the attribute type and the trigger to include the behavior is decoration of the inner class by this attribute, for e.g. the `ReprocessAttribute` and `ReprocessBehavior` is implemented this way.
 
-**Executing behavior pipeline**
+### Executing behavior pipeline*
 
 ...
 
