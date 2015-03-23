@@ -43,7 +43,7 @@ public class ProductRepositoryHttpContextActivator : IActivator<IProductReposito
 
 ```
 
-### IDependencyProvider and IDependencyContainer
+### IDependencyProvider &amp; IDependencyContainer
 
 These defines contracts for service location. `IDependencyProvider` has method `Resolve`, which takes type to resolve instance of, so `IDependencyProvider` is simple service locator and is read-only - no one can change resolving policy. 
 On the other hand, `IDependencyContainer` extends `IDependencyProvider` by adding method for mapping and resolving types.
