@@ -4,7 +4,9 @@ Instance of this `TKey` uniquely identifies domain model. Based on this, there i
 
 ### Keys
 
-Interface `IKey` abstract values that uniquely identifier instance of domain model. In the most common scenario, this is realized by ID field/column, so common `Int32Key` with ID property is included. But advanced scenarios may include more fields and can be use-case specific, so `IKey` provides abstract to group thes fields together for simple and straight forward key identification.
+Interface `IKey` abstract values that uniquely identifier instance of domain model. In the most common scenario, this is realized by ID field/column, so common `Int32Key` with ID property is included. But advanced scenarios may include more fields and can be use-case specific, so `IKey` provides abstract to group thes fields together for simple and straight forward model identification.
+
+This key can be easily serialized and transfered over the wire and on the other side deserialized by generic code, so many code lines can be abstract and reused.
 
 ### Domain repositories
 
