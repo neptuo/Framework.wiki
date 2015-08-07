@@ -1,4 +1,4 @@
-**FeatureModels** defines simple interface `IFeatureModel` with single method `bool TryWith<TFeature>(out TFeature feature)`. Implementing this interface you are saying 'This component can provide you other components'. This way we can do 'feature-based decisions'. 
+**Models.Features** defines simple interface `IFeatureModel` with single method `bool TryWith<TFeature>(out TFeature feature)`. Implementing this interface you are saying 'This component can provide you other components'. This way we can do 'feature-based decisions'. 
 
 For e.g.: Lets say we are inside HTTP request (so we have HTTP context component - implementing `IFeatureModel`) and if hosting (creator of HTTP context) supports it, we want to ugrade current request to web socket request. So we simply test whether current HTTP context supports feature `IWebSocketContext` and if it does, we can use current HTTP context as such component.
 
