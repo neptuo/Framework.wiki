@@ -1,13 +1,13 @@
 **Activators** defines some contracts for creating new object instances 'not by `new` operator'.
 
-### IActivator
+### IFactory
 
-Interface `IActivator<T>` is a generic context-free contract for creating objects of type `T`. 
+Interface `IFactory<T>` is a generic context-free contract for creating objects of type `T`. 
 For e.g.:
 
 ```C#
 
-public class ProductRepositoryActivator : IActivator<IProductRepository> 
+public class ProductRepositoryFactory : IFactory<IProductRepository> 
 {
     private readonly bool useDbRepository;
 
@@ -27,12 +27,12 @@ public class ProductRepositoryActivator : IActivator<IProductRepository>
 
 ```
 
-Beside this simple activator contract these also 'with-context' contract defines as `IActivator<T, TContext>` whose `Create` method takes object type `TContext` as parameter. 
+Beside this simple factory contract there is also 'with-context' contract defined as `IFactory<T, TContext>` whose `Create` method takes object type `TContext` as parameter. 
 For e.g.:
 
 ```C#
 
-public class ProductRepositoryHttpContextActivator : IActivator<IProductRepository, HttpContext> 
+public class ProductRepositoryHttpContextFactory : IFactory<IProductRepository, HttpContext> 
 {
     public IProductRepository Create(HttpContext httpContext) 
     {
@@ -46,11 +46,11 @@ public class ProductRepositoryHttpContextActivator : IActivator<IProductReposito
 ### IDependencyProvider &amp; IDependencyContainer
 
 These defines contracts for service location. `IDependencyProvider` has method `Resolve`, which takes type to resolve instance of, so `IDependencyProvider` is simple service locator and is read-only - no one can change resolving policy. 
-On the other hand, `IDependencyContainer` extends `IDependencyProvider` by adding method for mapping and resolving types.
+On the other hand, `IDependencyContainer` extends `IDependencyProvider` by adding methods for mapping types.
 Beside providing instances, `IDependencyProvider` has one more ability. This ability is to create new scope of `IDependencyContainer`. Scopes are designed for two purposes:
 
 1. Define service lifetime (more in section 'Lifetimes and scopes')
-2. Register services, which doesn't make sence in the root scope (for e.g.: user/request specific services).
+2. Register services, which doesn't make sense in the root scope (for e.g.: user/request specific services).
 
 **Typical usage**
 
@@ -90,10 +90,10 @@ All this is hidden by extension methods, so typical registrations looks this way
 
 IDependencyContainer dependencyContainer = CreateDependencyContainer();
 
-dependencyContainer
-    .Map<IHelloService>().InAnyScope().ToType<HiService>()
-    .Map<IMessageWriter>().InNamedScope("Request").ToActivator(new ConsoleWriterActivator())
-    .Map<Presenter>().InTransient().ToSelf();
+dependencyContainer.Definitions
+    .AddScoped<IHelloService, HiService>()
+    .AddScopedFactory<IMessageWriter>("Request", new ConsoleWriterActivator())
+    .AddTransient<Presenter>();
 
 ```
 
