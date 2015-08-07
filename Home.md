@@ -1,24 +1,31 @@
 This repository contains base framework libraries which are used as mscorlib extensions.
 
 * [[Activators|Activators]]
-* [[AppServices|AppServices]]
-* [[Behaviors|Behaviors]]
+* [[Behaviors|Behaviors]] (Neptuo.Behaviors)
 * [[Bootstrap|Bootstrap]] (Neptuo.Bootstrap)
 * [[Compilers|Compilers]]
 * [[Converters|Converters]]
-* [[DomainModels|DomainModels]]
-* [[FeatureModels|FeatureModels]]
+* [[Exceptions|Exceptions]]
 * [[FileSystems|FileSystems]]
+* [[Identifiers|Identifiers]]
+* [[Localization|Localization]]
+* [[Logging|Logging]]
 * [[Migrations|Migrations]] (Neptuo.Migrations)
-* [[Pipelines|Pipelines]]
+* [[Models|Models]] (Neptuo.Models)
+* [[Models.Features|Models.Features]] (Neptuo.Models.Features)
+* [[Observables|Observables]] (Neptuo.Observables)
 * [[PresentationModels|PresentationModels]] (Neptuo.PresentationModels)
+* [[Reflection|Reflection]]
+* [[Services.Commands|Services.Commands]] (Neptuo.Services.Commands)
+* [[Services.Deleters|Services.Deleters]] (Neptuo.Services.Deleters)
+* [[Services.Events|Services.Events]] (Neptuo.Services.Events)
+* [[Services.Jobs|Services.Jobs]] (Neptuo.Services.Jobs)
+* [[Services.Operations|Services.Operations]] (Neptuo.Services.Operations)
+* [[Services.Queries|Services.Queries]] (Neptuo.Services.Queries)
+* [[Services.Validators|Services.Validators]] (Neptuo.Services.Validators)
 * [[StateMachines|StateMachines]]
 * [[Tokens|Tokens]]
 
-**Neptuo.dll**
+**Neptuo**
 
-Contracts and base implementations are typicaly placed in the Neptuo(.dll), so referencing this library makes most of them available. The design goal after that is quite simple
-
-> Neptuo.dll references only System a System.Core, so contracts and base implementations of everything that is reusable during application lifetime and doesn't required other references, can be placed here.
-
-For e.g. Bootstrap is required only when starting application, so this is separated into its own library/dll.
+Main assembly used in all projects is Neptuo.dll. This assembly contains reusable multi-purpose contracts and implementations. The only reference is to System.Core and never any other reference will be added. So adding this assembly to a project doesn't trigger adding any dependencies.
