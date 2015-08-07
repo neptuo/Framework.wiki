@@ -37,7 +37,7 @@ When feature library is designed, contracts and 'default', those that doesn't re
 
 **Compilation to javascript**
 
-Most of the projects are also compiled to javascript using [SharpKit|http://sharpkit.net/]. This compilation is modified by [[SharpKit.Exugin|SharpKit.Exugin]] and `Neptuo.build.targets`.
+Most of the projects are also compiled to javascript using [SharpKit](http://sharpkit.net/). This compilation is modified by [[SharpKit.Exugin|SharpKit.Exugin]] and `Neptuo.build.targets`.
 
 Because this repository contains mainly reusable components and helpers, almost all projects are usable in SharpKit-javascript development.
 
