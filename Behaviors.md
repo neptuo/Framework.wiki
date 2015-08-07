@@ -10,8 +10,8 @@ More useful provider is based on implemented interfaces. You can create collecti
 
 ```C#
 
-IBehaviorProvider behaviorProvider = new InterfaceBehaviorProvider()
-    .AddMapping<ILoggerAware, LoggerAwareBehavior>();
+IBehaviorProvider behaviorProvider = new InterfaceBehaviorCollection()
+    .Add<ILoggerAware, LoggerAwareBehavior>();
 
 ```
 
