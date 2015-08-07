@@ -11,7 +11,7 @@ public class ProductRepositoryFactory : IFactory<IProductRepository>
 {
     private readonly bool useDbRepository;
 
-    public class ProductRepositoryActivator(bool useDbRepository)
+    public class ProductRepositoryFactory(bool useDbRepository)
     {
         this.useDbRepository = useDbRepository;
     }
@@ -80,7 +80,7 @@ For creating type mappings, `IDependencyContainer` defines method `Map` which ta
 * target (`object`), resolution target.
 
 The third parameter is little bit complicated and possible values for it are based on implementation. The design goal for defining this parameter as `object`  is that it can be uses full to provide ability to register target object in different ways. In `Unity` implementation of dependency container, there are these supported targets:
-* `IActivator<object>`, create instances of `requiredType` by this activator. But lifetime is managed by the container, so activator is called only when we need to create instance.
+* `IFactory<object>`, create instances of `requiredType` by this activator. But lifetime is managed by the container, so activator is called only when we need to create instance.
 * `Type`, type which extends `requiredType` and is passed to the underlaying unity container to create instance of.
 * `object`, instance of `requiredType`. Using this registration, you create singletons (from container, where the instance is registered).
 
@@ -92,7 +92,7 @@ IDependencyContainer dependencyContainer = CreateDependencyContainer();
 
 dependencyContainer.Definitions
     .AddScoped<IHelloService, HiService>()
-    .AddScopedFactory<IMessageWriter>("Request", new ConsoleWriterActivator())
+    .AddScopedFactory<IMessageWriter>("Request", new ConsoleWriterFactory())
     .AddTransient<Presenter>();
 
 ```
