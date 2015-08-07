@@ -33,6 +33,8 @@ public void CreateFile(string filePath)
 
 ```
 
+These methods typically provides (when takes string message as parameter) automatic string formatting like in the example above.
+
 ### Condition extensions
 
 Like for 'exception extensions', class `Ensure` defines helper object for defining more advanced (in comparison to `NotNull` and others) parameter validation methods. For e.g., in file system, there are methods for requiring valid file and directory paths. These methods can be module/library specific, so they are defines using extension methods. Like static methods on `Ensure`, these also provides some validation logic and if it is not satisfied, exception is thrown. For e.g.:
