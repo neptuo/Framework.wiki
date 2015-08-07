@@ -1,0 +1,1 @@
+**Identifiers** contains simple contract for generating unique identifiers. Using `SequenceUniqueNameProvider` is suitable when local-unique identifiers are required. Reusing single instance ensures uniqueness. When globally unique identifiers are required, guid based `GuidUniqueNameProvider` implementation is appropriate.
