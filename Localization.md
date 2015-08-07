@@ -1,4 +1,4 @@
-**Localization** sub module defines [GetText|http://www.gnu.org/software/gettext/] inspired localization mechanism. Localization is done simply by explicitly casting string default application language to `L` struct and then by implicit casting back to string. For e.g.:
+**Localization** sub module defines [GetText](http://www.gnu.org/software/gettext/) inspired localization mechanism. Localization is done simply by explicitly casting string in default application language to `L` struct and then by implicit casting back to string. For e.g.:
 
 ```C#
 
