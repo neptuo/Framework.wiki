@@ -6,7 +6,7 @@ This repository contains base framework libraries which are used as mscorlib ext
 * [[Compilers|Compilers]]
 * [[Converters|Converters]]
 * [[Exceptions|Exceptions]]
-* [[FileSystems|FileSystems]]
+* [[FileSystems|FileSystems]] (Neptuo.FileSystems)
 * [[Identifiers|Identifiers]]
 * [[Localization|Localization]]
 * [[Logging|Logging]]
