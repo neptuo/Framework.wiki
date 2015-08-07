@@ -1,4 +1,8 @@
-**DomainModels** provides contracts for modeling domain models and accessing them. Each domain model implementes interface `IDomainModel<TKey>`, where TKey is type implementing `IKey`. 
+**Models** provides contracts for modeling domain (and anemic) models and accessing them. Each domain model implementes interface `IDomainModel<TKey>`, where TKey is type implementing `IKey`. Anemic models typically implements `IModel<TKey>` which adds public setter on key property.
+
+This project distinguishes between domain and model as domain model should be all the time consistence, so business validation are placed inside and typically public property setters are repaced by methods, that modifies the object state.
+
+On the other hand, models are designed for standard CRUD-like applications where business validations are realized by services/repositories/etc.
 
 Instance of this `TKey` uniquely identifies domain model. Based on this, there interfaces for loading model by `IReadOnlyRepository` and saving by `IRepository`.
 
@@ -50,11 +54,11 @@ Domain models can be also in CRUD scenario. In these situations, we can implemen
 
 ```C#
 
-public class EditController<TDomainModel, TKey> : Controller
+public class EditController<TModel, TKey> : Controller
 {
-    private readonly IRepository<TDomainModel, TKey> repository;
+    private readonly IRepository<TModel, TKey> repository;
 
-    public EditController(IRepository<TDomainModel, TKey> repository)
+    public EditController(IRepository<TModel, TKey> repository)
     {
         Ensure.NotNull(repository, "repository");
         this.repository = repository;
@@ -62,7 +66,7 @@ public class EditController<TDomainModel, TKey> : Controller
     
     public ActionResult Edit(TKey key)
     {
-        TDomainModel model = repository.Find(key);
+        TModel model = repository.Find(key);
         if (model == null)
             return View("NotFound", key);
 
@@ -71,7 +75,7 @@ public class EditController<TDomainModel, TKey> : Controller
     }
 
     [HttpPost]
-    public ActionResult Edit(TDomainModel model)
+    public ActionResult Edit(TModel model)
     {
         if (ModelState.IsValid)
         {
@@ -85,4 +89,4 @@ public class EditController<TDomainModel, TKey> : Controller
 
 ```
 
-With such edit controller, we must implement only the views (which are specific for each domain model).
+With such edit controller, we must implement only the views (which are specific for each model).
