@@ -32,8 +32,8 @@ Main assembly used in all projects is Neptuo.dll. This assembly contains reusabl
 
 When feature library is designed, contracts and 'default', those that doesn't required any other dependecies than System.Core and dependencies required by the contracts, are always places inside main assembly. Any other implementations are placed into 'implementation specific' libraries. For e.g.:
 
-* '''IDependencyProvider''' contract is placed inside `Neptuo`, but Unity implementation, which required Unity nuget package, is placed in `Neptuo.Activators.Unity`.
-* '''Commands''' contracts are places inside `Neptuo.Services.Commands` with 'default' and dependency (container) implementations, but HTTP based implementations are placed inside `Neptuo.Services.Commands.Http`.
+* _IDependencyProvider_ contract is placed inside `Neptuo`, but Unity implementation, which required Unity nuget package, is placed in `Neptuo.Activators.Unity`.
+* _Commands_ contracts are places inside `Neptuo.Services.Commands` with 'default' and dependency (container) implementations, but HTTP based implementations are placed inside `Neptuo.Services.Commands.Http`.
 
 **Compilation to javascript**
 
