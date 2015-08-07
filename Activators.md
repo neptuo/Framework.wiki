@@ -74,13 +74,13 @@ Beside this binding to the concretely named scope, other supported lifetimes are
 
 **Registering services**
 
-For creating type mappings, `IDependencyContainer` defines method `Map` which takes three parameters:
+For creating type mappings, `IDependencyContainer` contains collection of type `IDependencyDefinitionCollection` which defines method for creating mapping by passing takes three parameters:
 * requiredType (`Type`), type we want to map
 * lifetime (`DependencyLifetime`), lifetime we want to bind instances in.
 * target (`object`), resolution target.
 
 The third parameter is little bit complicated and possible values for it are based on implementation. The design goal for defining this parameter as `object`  is that it can be uses full to provide ability to register target object in different ways. In `Unity` implementation of dependency container, there are these supported targets:
-* `IFactory<object>`, create instances of `requiredType` by this activator. But lifetime is managed by the container, so activator is called only when we need to create instance.
+* `IFactory<object>`, create instances of `requiredType` by this factory. But lifetime is managed by the container, so factory is called only when we need to create instance.
 * `Type`, type which extends `requiredType` and is passed to the underlaying unity container to create instance of.
 * `object`, instance of `requiredType`. Using this registration, you create singletons (from container, where the instance is registered).
 
