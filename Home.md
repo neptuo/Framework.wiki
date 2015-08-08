@@ -1,4 +1,6 @@
-This repository contains various framework/reusable libraries. From mscorlib extensions through file system abstractions, logging and localization to facades for validation, command and query handling. The list below shows most of them, those with name in parenthesis are placed in separate projects, the others are in the project `Neptuo`.
+This repository contains various framework/reusable libraries. From mscorlib extensions through file system abstractions, logging and localization to facades for validation, command and query handling. 
+
+The list below shows most of them, those with name in parenthesis are placed in separate projects, the others are in the project `Neptuo`.
 
 * [[Activators|Activators]]
 * [[Behaviors|Behaviors]] (Neptuo.Behaviors)
