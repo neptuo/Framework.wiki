@@ -28,7 +28,7 @@ This repository contains base framework libraries which are used as mscorlib ext
 
 **Neptuo**
 
-Main assembly used in all projects is Neptuo.dll. This assembly contains reusable multi-purpose contracts and implementations. The only reference is to System.Core and never any other reference will be added. So adding this assembly to a project doesn't trigger adding any other dependencies.
+Main assembly used in all projects is Neptuo.dll. This assembly is designed common extensions to mscrolib and contains reusable multi-purpose contracts and implementations. The only reference is to System.Core and never any other reference will be added. So adding this assembly to a project doesn't trigger adding any other dependencies.
 
 When feature library is designed, contracts and 'default' implementations, those that doesn't required any other dependecies than System.Core and dependencies required by the contracts, are always places inside main assembly. Any other implementations are placed into 'implementation specific' libraries. For e.g.:
 
@@ -37,9 +37,11 @@ When feature library is designed, contracts and 'default' implementations, those
 
 **Compilation to javascript**
 
-Most of the projects are also compiled to javascript using [SharpKit](http://sharpkit.net/). This compilation is modified by [[SharpKit.Exugin|SharpKit.Exugin]] and `Neptuo.build.targets`.
+Most of the projects are also compiled to javascript using [SharpKit](http://sharpkit.net/). This compilation is modified by [[SharpKit.Exugin|SharpKit.Exugin]] and `Neptuo.build.targets`. 
 
-Because this repository contains mainly reusable components and helpers, almost all projects are usable in SharpKit-javascript development.
+This way, we can shared most utils between server and client development. Non of the projects references SharpKit libraries, so only smooth integration is done. Compilation is realized by `Exugin` XML configuration placed in project root.
+
+Javascript files will be released in separate nuget package with suffix javascript, for e.g.: `Neptuo.Services.Validators.javascript`.
 
 **Neptuo.build.targets**
 
