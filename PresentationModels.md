@@ -47,4 +47,10 @@ In `Neptuo.PresentationModels.UI` there is the abstract concept of defining mode
 
 Model views typically takes collection of registered field views. Example editor table model view, which generates table with two columns, containing label and field editor, and one row for each field. This model view will simply iterate through collection of field definitions in passed model definition, for each field it will generate table row, table header containing label loaded from field metadata collection and table cell with editor view found in collection of field views.
 
-These field views will be typically registered by field type, for example there will be field view for fields of type `string` that will generate `TextBox`, field view for fields of type `bool` that will generate `CheckBox`, etc.
+These field views will be typically registered by field type, for example there will be field view for fields of type `string` that will generate `TextBox`, field view for fields of type `bool` that will generate `CheckBox`, etc. Field view defines two methods, one for getting value from view and the other for setting value to the view. Such field views can be reused by all model views. 
+
+### Validators
+
+Presentation models builds on [[Services.Validators]] and provides base classes for single field validators. This way you can register validators based on field type and metadata. 
+
+Field validators are executed on type based model, there is no need for binding UI state to model, field views can take role of the model value source and validation can executed directly on values from UI.
