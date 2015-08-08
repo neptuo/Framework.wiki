@@ -1,4 +1,4 @@
-This repository contains base framework libraries which are used as mscorlib extensions.
+This repository contains various framework/reusable libraries. From mscorlib extensions through file system abstractions, logging and localization to facades for validation, command and query handling. The list below shows most of them, those with name in parenthesis are placed in separate projects, the others are in the project `Neptuo`.
 
 * [[Activators|Activators]]
 * [[Behaviors|Behaviors]] (Neptuo.Behaviors)
@@ -28,9 +28,9 @@ This repository contains base framework libraries which are used as mscorlib ext
 
 **Neptuo**
 
-Main assembly used in all projects is Neptuo.dll. This assembly is designed common extensions to mscrolib and contains reusable multi-purpose contracts and implementations. The only reference is to System.Core and never any other reference will be added. So adding this assembly to a project doesn't trigger adding any other dependencies.
+Main assembly used in all projects is Neptuo.dll. This assembly is designed common extensions to mscorlib and contains reusable multi-purpose contracts and implementations. The only reference is to System.Core and never any other reference will be added. So adding this assembly to a project doesn't trigger adding any other dependencies.
 
-When feature library is designed, contracts and 'default' implementations, those that doesn't required any other dependecies than System.Core and dependencies required by the contracts, are always places inside main assembly. Any other implementations are placed into 'implementation specific' libraries. For e.g.:
+When feature library is designed, contracts and 'default' implementations, those that doesn't required any other dependencies than System.Core and dependencies required by the contracts, are always places inside main assembly. Any other implementations are placed into 'implementation specific' libraries. For e.g.:
 
 * _IDependencyProvider_ contract is placed inside `Neptuo`, but Unity implementation, which required Unity nuget package, is placed in `Neptuo.Activators.Unity`.
 * _Commands_ contracts are places inside `Neptuo.Services.Commands` with 'default' and dependency (container) implementations, but HTTP based implementations are placed inside `Neptuo.Services.Commands.Http`.
@@ -45,4 +45,4 @@ Javascript files will be released in separate nuget package with suffix javascri
 
 **Neptuo.build.targets**
 
-Extends project by exporting assemblies, pds, xmldoc, javascripts and nuget packages to folder `artifacts` in repository root. Also be defining 'compilation constant' named 'Javascript' enables exporting library to javascript.
+Extends project by exporting assemblies, pdbs, xmldoc, javascripts and nuget packages to folder `artifacts` in repository root. Also be defining 'compilation constant' named 'Javascript' enables exporting library to javascript.
