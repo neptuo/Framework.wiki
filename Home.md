@@ -30,7 +30,7 @@ This repository contains base framework libraries which are used as mscorlib ext
 
 Main assembly used in all projects is Neptuo.dll. This assembly contains reusable multi-purpose contracts and implementations. The only reference is to System.Core and never any other reference will be added. So adding this assembly to a project doesn't trigger adding any other dependencies.
 
-When feature library is designed, contracts and 'default', those that doesn't required any other dependecies than System.Core and dependencies required by the contracts, are always places inside main assembly. Any other implementations are placed into 'implementation specific' libraries. For e.g.:
+When feature library is designed, contracts and 'default' implementations, those that doesn't required any other dependecies than System.Core and dependencies required by the contracts, are always places inside main assembly. Any other implementations are placed into 'implementation specific' libraries. For e.g.:
 
 * _IDependencyProvider_ contract is placed inside `Neptuo`, but Unity implementation, which required Unity nuget package, is placed in `Neptuo.Activators.Unity`.
 * _Commands_ contracts are places inside `Neptuo.Services.Commands` with 'default' and dependency (container) implementations, but HTTP based implementations are placed inside `Neptuo.Services.Commands.Http`.
