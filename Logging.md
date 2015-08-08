@@ -73,4 +73,4 @@ Simply by-passing log instance and creating scopes in all constructors (or insid
 
 Log factory can serialize messages to any number of serializers. Default implementation of `ILogFactory` is named `DefaultLogFactory` and is mainly reusable for any kind of logging, and only the implementation of `ILogSerializer` is required for including custom logging implementation.
 
-For simple logs, like console, trace and possibly others, there are defined classes simple message filtering and formatting. These classes are defined in namespaces `Neptuo.Logging.Serialization.Filters` and `Neptuo.Logging.Serialization.Formatters`.
+For simple logs, like console, trace and possibly others, there are defined classes for simple message filtering and formatting. These classes are defined in namespaces `Neptuo.Logging.Serialization.Filters` and `Neptuo.Logging.Serialization.Formatters`.
