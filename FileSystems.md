@@ -3,7 +3,7 @@
 * Enumerating and searching for directories and files.
 * Creating, reading and modifying files and directories.
 
-Wrapper around `System.IO` file system is placed in project `Neptuo.FileSystems.Local`.
+Wrapper around `System.IO` file system is placed in project `Neptuo.FileSystems.Local`. From version 1.0.1 there are also extension methods for simple calling feature contracts.
 
 ### Reading file system structure
 
