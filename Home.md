@@ -12,6 +12,7 @@ The list below shows most of them, those with name in parenthesis are placed in 
 * [[Exceptions|Exceptions]]
 * [[FileSystems|FileSystems]] (Neptuo.FileSystems)
 * [[Identifiers|Identifiers]]
+* [[Jobs|Jobs]] (Neptuo.Jobs)
 * [[Localization|Localization]]
 * [[Logging|Logging]]
 * [[Migrations|Migrations]] (Neptuo.Migrations)
@@ -21,9 +22,8 @@ The list below shows most of them, those with name in parenthesis are placed in 
 * [[Observables|Observables]] (Neptuo.Observables)
 * [[Operations|Operations]] (Neptuo.Operations)
 * [[PresentationModels|PresentationModels]] (Neptuo.PresentationModels)
-* [[Reflection|Reflection]]
-* [[Jobs|Jobs]] (Neptuo.Jobs)
 * [[Queries|Queries]] (Neptuo.Queries)
+* [[Reflection|Reflection]]
 * [[StateMachines|StateMachines]]
 * [[Tokens|Tokens]]
 * [[Validators|Validators]] (Neptuo.Validators)
