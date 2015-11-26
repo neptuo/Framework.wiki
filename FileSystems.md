@@ -26,3 +26,9 @@ All these contracts are asynchronous with extension methods that run synchronous
 For creating file there is `IFileCreator` which is typically implemented by directory implementation. This file creator creates files in concrete directory. Same design is used for creating directories by `IDirectoryCreator`.
 
 For deleting files and directories there is `IFileDeleter` and `IDirectoryDeleter` which deletes current file or directory.
+
+### Events
+
+In namespace `Neptuo.FileSystems.Events` are defined event objects (compatible with [[Neptuo.Events]]) for subscription of notifications about changes in file system. 
+
+Local (using `FileSystemWatcher`) dispatcher of these events is implemented in package `Neptuo.FileSystems.Events.Local`, but currently the only supported events are those for file changes. Directory change events are not supported by now.
