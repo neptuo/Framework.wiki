@@ -4,8 +4,8 @@ Behind dispatcher there is registered handler for deleting object by its type. T
 
 ### Typical use-case
 
-1) User clicks on delete button.
-2) The handler is invoked to determine whether the object can be deleted and provided information about optional references to other objects.
-3) Message box is rendered with the information about references and deletion confirmation.
-4) User confirms that object should be deleted with referenced objects.
-5) The object is deleted.
+1. User clicks on delete button.
+2. The handler is invoked to determine whether the object can be deleted and provided information about optional references to other objects.
+3. Message box is rendered with the information about references and deletion confirmation.
+4. User confirms that object should be deleted with referenced objects.
+5. The object is deleted.
