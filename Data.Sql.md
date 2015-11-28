@@ -1,0 +1,1 @@
+**Neptuo.Data.Sql** is concept for simple and thin SQL data layer. Here are some thoughts on design. Implementation is currently far away.
