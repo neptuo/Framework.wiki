@@ -94,3 +94,7 @@ saver.Insert(newProduct);
 The same component is used for updating, but the `Update` method also takes where clause in the same form as in `IDataReader`.
 
 The insert and update operations only works with `TableColumn`s, so `SetValue` only takes this type of columns. This can be quite limiting, so we are considering separation of the `IDataItem` contract for reading and writing (with the option of extension method for fast creation of edit item for read item). 
+
+### Supporting SQL engines
+
+Own SQL command formatting is separated into own packages, so we planning for supporting different SQL engines. These will be implement for example in `Neptuo.Data.Sql.SqlServer` or `Neptuo.Data.Sql.MySql`.
