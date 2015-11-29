@@ -124,4 +124,6 @@ The insert and update operations only works with `TableColumn`s, so `SetValue` o
 
 ### Supporting SQL engines
 
-Own SQL command formatting is separated into own packages, so we planning for supporting different SQL engines. These will be implement for example in `Neptuo.Data.Sql.SqlServer` or `Neptuo.Data.Sql.MySql`.
+Engine specific SQL command formatting is separated into own packages, so we are planning for supporting different SQL engines. These will be implement for example in `Neptuo.Data.Sql.SqlServer` or `Neptuo.Data.Sql.MySql`.
+
+Common SQL constructs will be placed in shared assembly with concrete formatting placed in engine specific assemblies. So selects, inserts, updates, basic joins and others can be written with SQL engine independent references. For using those engine specific features you will have reference concrete engine assembly.
