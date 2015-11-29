@@ -70,7 +70,7 @@ For simplier use, we will create wraps for these generic classes:
 public class ProductTable : ProductTable<Int32>
 { }
 
-public class ProductTable : ProductTable<Nullable<Int32>>
+public class ProductTableLeft : ProductTable<Nullable<Int32>>
 { }
 
 ```
@@ -121,6 +121,27 @@ saver.Insert(newProduct);
 The same component is used for updating, but the `Update` method also takes where clause in the same form as in `IDataReader`.
 
 The insert and update operations only works with `TableColumn`s, so `SetValue` only takes this type of columns. This can be quite limiting, so we are considering separation of the `IDataItem` contract for reading and writing (with the option of extension method for fast creation of edit item for read item). 
+
+###  Extensible joins
+
+Defining joins that "static" way creates dependencies between modules, which can be unintended. This can be solved with "table factories". These can take other table instance and create instance, that joins to main table. Example:
+
+> Product module contains product definition. In CMS module we want to extend product with image banners. Displaying products in CMS is made by creating SQL query on product table and we want to create join on image banner, but won't this reference/join in product module.
+
+```C#
+ProductTable productTable = new ProductTable();
+ImageBannerTable bannerTable = ImageBannerTable.CreateJoinOnProduct(productTable);
+
+IDataReader<ProductTable> reader = dataReaderFactory.Create();
+reader.Columns.Add(productTable.Id);
+reader.Columns.Add(bannerTable.Url);
+
+...
+
+int productId = dataItem.GetValue(productTable.Id);
+string bannerUrl = dataItem.GetVale(bannerTable.Url);
+
+```
 
 ### Supporting SQL engines
 
