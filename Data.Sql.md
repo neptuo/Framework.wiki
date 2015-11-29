@@ -48,6 +48,33 @@ public class OrderTable
 
 ```
 
+Quite problematic are LEFT joins. Left joins should make all properties nullable, because left joins are optional by nature. This fact complicates writing table classes a little bit. Every type that is used as generic column argument and is not nullable by nature should be wrapped as table class generic argument. This provides ability to substitute int as `Int32` and also as `Nullable<Int32>. Example:
+
+```C#
+
+public class ProductTable<TInt32>
+{
+    public TableColumn<TInt32> Id { get; private set; }
+
+    ...
+    public ProductTable<Nullable<Int32>> OtherLeft { get; private set; }
+    public ProductTable<Int32> OtherInner { get; private set; } 
+}
+
+```
+
+For simplier use, we will create wraps for these generic classes:
+
+```C#
+
+public class ProductTable : ProductTable<Int32>
+{ }
+
+public class ProductTable : ProductTable<Nullable<Int32>>
+{ }
+
+```
+
 ### Reading data
 
 When using `IDataReader` you can define columns select, where clause and sorting, and than execute composed SQL query.
