@@ -76,3 +76,21 @@ foreach (IDataItem<OrderTable> order in orders)
 ```
 
 ### Inserting and updating
+
+`IDataSaver` is used for inserting new records. After obtaining the instance, you fill columns and its values to insert and call `Insert`. 
+
+```C#
+
+ProductTable productTable = new ProductTable();
+
+IDataSaver<ProductTable> saver = saverFactory.Create();
+IDataItem<ProductTable> newProduct = new DataItem<ProductTable>();
+newProduct.SetValue(productTable.Name, "Holiday Hotel");
+
+saver.Insert(newProduct);
+
+```
+
+The same component is used for updating, but the `Update` method also takes where clause in the same form as in `IDataReader`.
+
+The insert and update operations only works with `TableColumn`s, so `SetValue` only takes this type of columns. This can be quite limiting, so we are considering separation of the `IDataItem` contract for reading and writing (with the option of extension method for fast creation of edit item for read item). 
