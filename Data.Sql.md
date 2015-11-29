@@ -34,16 +34,45 @@ Having columns organized in `TableColumns` allows for great reuse in terms of jo
 
 ```C#
 
-public class ProductColumns
+public class ProductTable
 {
     public TableColumn<int> Id { get; private set; }
     public TableColumn<string> Name { get; private set; }
 }
 
-public class OrderColumns
+public class OrderTable
 {
     public TableColumn<int> Id { get; private set; }
-    public ProductProperties Product { get; private set; }
+    public ProductTable Product { get; private set; }
 }
 
 ```
+
+### Reading data
+
+When using `IDataReader` you can define columns select, where clause and sorting, and than execute composed SQL query.
+
+```C#
+
+OrderTable orderTable = new OrderTable();
+
+IDataReader<OrderTable> reader = dataReaderFactory.Create();
+reader.Columns.Add(orderTable.Id);
+reader.Columns.Add(orderTable.Product.Id);
+reader.Columns.Add(orderTable.Product.Name);
+
+reader.Sorting.Add(orderTable.Product.Name, SortDirection.Descending);
+reader.Sorting.Add(orderTable.Id);
+
+reader.Filters.Add(orderTable.Product.Name, "Holiday Hotel");
+
+IEnumerable<IDataItem<OrderTable>> orders = readers.GetList();
+foreach (IDataItem<OrderTable> order in orders)
+{
+    int orderId = order.GetValue(orderTable.Id);
+    string productName = order.GetValue(orderTable.Product.Name);
+}
+
+```
+
+### Inserting and updating
