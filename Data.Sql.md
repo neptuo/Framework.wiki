@@ -70,7 +70,7 @@ For simplier use, we will create wraps for these generic classes:
 public class ProductTable : ProductTable<Int32>
 { }
 
-public class ProductTableLeft : ProductTable<Nullable<Int32>>
+public class ProductLeftJoin : ProductTable<Nullable<Int32>>
 { }
 
 ```
