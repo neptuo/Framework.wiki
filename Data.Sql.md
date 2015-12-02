@@ -13,6 +13,7 @@ Columns are key to everything. The base contract for column is:
 public interface IColumn
 {
     Type ValueType { get; }
+    IColumnPath Path { get; }
 }
 
 ```
@@ -25,6 +26,8 @@ public interface IColumn<T> : IColumn
 { }
 
 ```
+
+The `IColumnPath` is for defining unique doted 'path' to request column which provides abstractions to the generated SQL queries and other commands.
 
 For these column contracts there are implementations for defining table owned column, left and inner joins, computed columns and etc.
 
