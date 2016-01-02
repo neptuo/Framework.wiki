@@ -8,7 +8,6 @@ The list below shows most of them, those with name in parenthesis are placed in 
 * [[Commands|Commands]] (Neptuo.Commands)
 * [[Compilers|Compilers]]
 * [[Converters|Converters]]
-* [[Data.Sql|Data.Sql]] (Neptuo.Data.Sql)
 * [[Events|Events]] (Neptuo.Events)
 * [[Exceptions|Exceptions]]
 * [[FileSystems|FileSystems]] (Neptuo.FileSystems)
@@ -28,6 +27,11 @@ The list below shows most of them, those with name in parenthesis are placed in 
 * [[StateMachines|StateMachines]]
 * [[Tokens|Tokens]]
 * [[Validators|Validators]] (Neptuo.Validators)
+
+And some proposals for the future.
+
+* [[Data.Sql|Data.Sql]] (Neptuo.Data.Sql)
+* [[EventSourcing|EventSourcing]] (Neptuo.EventSourcing)
 
 **Neptuo**
 
