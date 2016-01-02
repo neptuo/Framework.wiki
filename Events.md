@@ -1,4 +1,4 @@
-**Events** provides a way to decouple processes in an complex application. Communication between two (or more) parts of the application is abstracted by an event bus POCO-style class describing parameters of the event.
+**Events** provides a way to decouple processes in an complex application. Communication between two (or more) parts of the application is abstracted by an event bus and POCO-style class describing parameters of the event.
 
 ### Event types
 
@@ -13,7 +13,7 @@ public class UserRegistered
 }
 ````
 
-As you can see, events are named is pass tence and are immutable. It's because an event represents action that already occurred an thus should be modified. The event object can be of any type, user or system defined. 
+As you can see, events are named is pass tence and are immutable. It's because an event represents action that already occurred and thus should be modified. The event object can be of any type, user or system defined. 
 
 ### Handlers
 
@@ -37,9 +37,9 @@ Each handler that should be notified must registered. This registration is very 
 
 ### Dispatching
 
-For simple and generic event publishing package contains `IEventDispatcher` which has one method for publishing new events. Based on implementation published events can be persisted for reliable delivery, can be raised asynchronously, can be distributed over the wire to the other servers (or clients) or can be processed any way the business requires it, as all events pass through the event dispatcher.
+For simple and generic event publishing the package contains `IEventDispatcher` which has one method for publishing new events. Based on implementation published events can be persisted for reliable delivery, can be raised asynchronously, can be distributed over the wire to the other servers (or clients) or can be processed any way the business requires it, as all events pass through the event dispatcher.
 
 ### Extensions
 
-We have implemented [[Behaviors]] decoration of handlers for interception and have proposal for distribution of the events over the wire. Also in [[EventSourcing]] there is a event sourcing based implementation of the event dispatcher.
+We have implemented [[Behaviors]] decoration of handlers for interception and have proposal for distribution of the events over the wire. Also in [[EventSourcing]] there is an event sourcing based implementation of the event dispatcher.
  
