@@ -11,9 +11,11 @@ public class UserRegistered
 
     ...
 }
-````
+```
 
 As you can see, events are named is pass tence and are immutable. It's because an event represents action that already occurred and thus should be modified. The event object can be of any type, user or system defined. 
+
+The events should be as small as possible. You should avoid events like `UserUpdated` and instead use `UserNameChanged`, `UserLoginDisabled` and etc.
 
 ### Handlers
 
