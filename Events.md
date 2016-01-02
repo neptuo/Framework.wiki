@@ -41,5 +41,5 @@ For simple and generic event publishing package contains `IEventDispatcher` whic
 
 ### Extensions
 
-We have implemented [[Behaviors]] decoration of handlers for interception and have proposal for distribution over the wire [[Events.Http]]. Also in [[EventSourcing]] there is a event sourcing based implementation of the event dispatcher.
+We have implemented [[Behaviors]] decoration of handlers for interception and have proposal for distribution of the events over the wire. Also in [[EventSourcing]] there is a event sourcing based implementation of the event dispatcher.
  
