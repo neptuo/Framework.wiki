@@ -19,6 +19,18 @@ As you can see, events are named is pass tence and are immutable. It's because a
 
 Each event has registered handlers, processes that needs to know about particular changes. The cardinality of these handlers of from zero (no one is interested in the particular event) to N (every wants to hear about changes). Such handler must implement `IEventHandler` with particular type of the event and register itself to the `IEventHandlerCollection` (this is registration is implementation specific and it depends how the used implementation of `IEventDispatcher` works.
 
+```
+public class GreetingEmailSender : IEventHandler<UserRegisted>
+{
+    public Task HandleAsync(UserRegistered payload)
+    {
+        //TODO: Send email to the newly registered user.
+    }
+}
+```
+
+Another useful event handler could be "home directory creator". Instead of this all stuff having in the main registration component, using events you can extract it and even conditionally register.
+
 ### Dispatching
 
  
