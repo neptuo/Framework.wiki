@@ -66,8 +66,8 @@ class Service2
 ```
 
 Simply by-passing log instance and creating scopes in all constructors (or inside appropriate methods) of these classes, message log name can be like 'HttpRequest.Service1.Service2'. This provides two great features:
-1) You can the 'call chain' even without callstack.
-2) Can simply write filter for messages that goes through 'Service1', or 'Service2' or 'HttpRequest'.
+1) You gain a 'call chain' even without callstack.
+2) You can simply write filter for messages that goes through 'Service1', or 'Service2' or 'HttpRequest'.
 
 ### Factory and serializers
 
