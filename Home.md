@@ -1,6 +1,6 @@
 This repository contains various framework/reusable libraries. From mscorlib extensions through file system abstractions, logging and localization to facades for validation, command and query handling. 
 
-The list below shows most of them, those with name in parenthesis are placed in separate projects, the others are in the project `Neptuo`.
+The list below shows most of them, those with name in parenthesis are placed in separate projects, the others are in the project `Neptuo` (the name in the parentheses means nuget/assembly name).
 
 * [[Activators|Activators]]
 * [[Behaviors|Behaviors]] (Neptuo.Behaviors)
@@ -31,6 +31,7 @@ The list below shows most of them, those with name in parenthesis are placed in 
 And some proposals for the future.
 
 * [[Data.Sql|Data.Sql]] (Neptuo.Data.Sql)
+* [[Formatters|Formatters]] (Neptuo.Formatters)
 * [[EventSourcing|EventSourcing]] (Neptuo.EventSourcing)
 
 **Neptuo**
@@ -52,4 +53,4 @@ Javascript files will be released in separate nuget package with suffix javascri
 
 **Neptuo.build.targets**
 
-Extends project by exporting assemblies, pdbs, xmldoc, javascripts and nuget packages to folder `artifacts` in repository root. Also be defining 'compilation constant' named 'Javascript' enables exporting library to javascript.
+Extends project by exporting assemblies, pdbs, xmldoc, javascripts and nuget packages to folder `artifacts` in repository root. Also by defining 'compilation constant' named 'Javascript' enables exporting library to javascript.
