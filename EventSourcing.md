@@ -10,7 +10,7 @@ Persisting such an `AggregateRoot` is as simple as storing this stream of events
 
 ### Events
 
-This part is dedicated for implementation of [[Events]]. As described in the above section, application state is described as a stream of events. To let other parts of an application know about changes, we need to publish the events on an event bus. Also, this publishing must follow ACID of transactions with the repository save operation. 
+This part is dedicated to implementation of [[Events]]. As described in the above section, application state is described as a stream of events. To let other parts of an application know about changes, we need to publish the events on an event bus. Also, this publishing must follow ACID of transactions with the repository save operation. 
 
 To accomplish this requirement the event bus is implemented with persistent pointer, that points to the last published event. Than if save operation is completed, the repository posts notification to the event bus to look for new events. At this point the original transaction is committed and the event bus is notified to publish new events.
 
