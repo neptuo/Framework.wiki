@@ -1,0 +1,3 @@
+**Formatters** providers abstractions for serializing (use `ISerializer`) and deserializing (use `IDeserializer`) objects. There are packages for processing objects to and from `JSON` (base on Newtonsoft.Json) and `XML`. The constracts are asynchronous and takes/provides `System.IO.Stream`.
+
+Beside these simple wrapper implementations there is implementation called `Composite` which supported versioned processing. Any object can evolve from initial version to some bigger (or different) version, but serializer and deserializer will support loading and storing older versions from current type version. 
