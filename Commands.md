@@ -1,4 +1,4 @@
-In comparison to the [[Events]], **Command** represent a request for a change in application state. Before raising command, parameters should validated so the command most likely succeeds.
+In comparison to the [[Events]], **Commands** represent a request for a change in application state. Before raising command, parameters should validated so the command most likely succeeds.
 
 The command is as POCO-style class that contains parameters required for change the state. Every command type must have exactly one handler responsible for executing the business logic. As in [[Events]] commands are post through `ICommandDispatcher` facade and handled by registered `ICommandHandler`.
 
