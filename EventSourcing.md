@@ -1,17 +1,24 @@
-**EventSourcing** is a implementation package for concepts defined in [[Commands]], [[Events]] and [[Models]]. The root namespace of this package is Neptuo and implementation classes are placed in corresponding namespaces where contracts are placed.
+**EventSourcing** is a set of implementation package for concepts defined in [[Commands]], [[Events]] and [[Models]] using full CQRS and ES. The root namespace of this package is Neptuo and implementation classes are placed in corresponding namespaces where contracts are placed.
 
 In this package, state of the object is represented as stream of events that the object passed through. Using this approach your objects remain all of its history.
 
 ### Models
 
-Package contains base class for domain objects, called `AggregateRoot`. An object of this type contains `Guid` identifier for unique identification. Any change of its state is made by public methods which execute some logic and express new state by stream of events to be saved. 
+Your application domain project should reference only `EventSourcing.Domains`.
 
-Persisting such an `AggregateRoot` is as simple as storing this stream of events to the undelaying storage. On the other hand, loading current state means loading all saved events associated to the instance of `AggregateaRoot` and reapplying them on the fresh instance of particular type. This two operations are implemented by `AggregateRootRepository`.
+Package contains base class for domain objects, called `AggregateRoot`. An object of this type contains key for unique identification. Any change of its state is made by public methods which execute some logic and express new state by stream of events to be saved. 
+
+> NOTE: I'm not sure if this is true. Currently I think that commands should be part of the domain and so the only interaction by aggregates should be done by commands. If this is true, these methods for changing aggregate state should be internal and accessible only the command handlers placed in the domain project.
+> Aggregate can't implement directly command handlers because command handler must load aggregate from the storage.
+
+Persisting such an `AggregateRoot` is as simple as storing this stream of events to the undelaying storage. On the other hand, loading current state means loading all saved events associated to the instance of `AggregateRoot` and reapplying them on the fresh instance of a particular type. This two operations are implemented by `AggregateRootRepository`.
 
 ### Events
 
 This part is dedicated to implementation of [[Events]]. As described in the above section, application state is described as a stream of events. To let other parts of an application know about changes, we need to publish the events on an event bus. Also, this publishing must follow ACID of transactions with the repository save operation. 
 
-To accomplish this requirement the event bus is implemented with persistent pointer, that points to the last published event. Than if save operation is completed, the repository posts notification to the event bus to look for new events. At this point the original transaction is committed and the event bus is notified to publish new events.
+To accomplish this requirement the event bus is implemented as background process that has shared queue for storing and processing all events. Also there is a persistent storage where is saved for each event a list of handlers that was successfully fired. If the application crashes in the middle of publishing events, on next startup this storage is read through and checked if there are some events that weren't distributed to all handlers.
 
-The event bus operates the same event stream as repositories. After finding new events, each one is published to registered handlers and persistent pointer is moved after that event.
+### Commands
+
+[[Commands]] represents user (or system) input to the domain. As for Events, any Command that was accepted by the infrastructure is saved to the persistent storage and so its execution is guaranteed.
