@@ -1,4 +1,4 @@
-**Exceptions** defines three types of method parameters checking and ensuring its values. These are defined in reusable manner. All methods are defined on static class `Ensure`, which is placed inside root namespace. So this class is simply visible in all Neptuo projects without requiring any using (because all Neptuo projects are placed in sub-namespace of Neptuo).
+Static class **Ensure** defines three types of method parameter checking, ensuring its values and other code conditions. These are defined in reusable manner. The class is placed inside root namespace. So is it simply visible in all Neptuo projects without any using (because all Neptuo projects are placed in sub-namespace of Neptuo).
 
 ### Base parameter checking
 
@@ -47,5 +47,46 @@ public string ReadFile(string filePath)
 
     ...
 }
+
+```
+
+## Exception handling
+
+There is package `Neptuo.Exceptions` for exception handling. The concepts are based on providing exception handlers based on exceptions and other filtering criteria. These structures and used in placed where we can't simply place `try-catch` blocks. Example:
+
+```C#
+
+// Create instance of 'dispatcher'
+ExceptionHandlerBuilder builder = new ExceptionHandlerBuilder();
+
+// Create exception handlers
+ArgumentExceptionHandler handler1 = new ArgumentExceptionHandler();
+InnerExceptionIsNullHandler handler2 = new InnerExceptionIsNullHandler();
+MessageLongerThanTenHandler handler3 = new MessageLongerThanTenHandler();
+MessageLongerThanTenHandler handler4 = new MessageLongerThanTenHandler();
+
+// handler1 is used for all exceptions inheriting from ArgumentException.
+builder
+    .Handler(handler1);
+
+// handler2 is used for all exceptions with inner exception.
+// handler3 is used for all exceptions with inner exception AND Message length than 10ch.
+builder
+    .Filter(a => a.InnerException == null)
+    .Handler(handler2)
+    .Filter(a => a.Message.Length > 10)
+    .Handler(handler3);
+
+// handler4 is used for all exceptions with Message length than 10ch.
+builder
+    .Filter(a => a.Message.Length > 10)
+    .Handler(handler4);
+
+// Create handler collection with 'dispatcher'.
+IExceptionHandlerCollection collection = new DefaultExceptionHandlerCollection()
+    .Add(builder);
+
+// Handle exceptions
+collection.Handle(new ArgumentException("Very long message", new Exception()));
 
 ```
