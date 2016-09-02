@@ -22,3 +22,9 @@ To accomplish this requirement the event bus is implemented as background proces
 ### Commands
 
 [[Commands]] represents user (or system) input to the domain. As for Events, any Command that was accepted by the infrastructure is saved to the persistent storage and so its execution is guaranteed.
+
+**Components used by persistent implementation of command delivery**
+
+An implementation of `ICommandStore` is used for persisting all commands. Every time a command is passed to the `PersistenCommandDispatcher`, the instance of `ICommandStore` is used to save serialized instance of the command. 
+
+After the command is handled, the instance of `ICommandPublishingStore` is used to save an information about successful delivery. This way we can guarantee that any infrastructure exception or system failure doesn't abort command processing.
