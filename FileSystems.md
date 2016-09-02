@@ -29,6 +29,6 @@ For deleting files and directories there is `IFileDeleter` and `IDirectoryDelete
 
 ### Events
 
-In namespace `Neptuo.FileSystems.Events` are defined event objects (compatible with [[Neptuo.Events]]) for subscription of notifications about changes in file system. 
+In namespace `Neptuo.FileSystems.Events` are defined event objects (compatible with [[Events]]) for subscription of notifications about changes in file system. 
 
 Local (using `FileSystemWatcher`) dispatcher of these events is implemented in package `Neptuo.FileSystems.Events.Local`, but currently the only supported events are those for file changes. Directory change events are not supported by now.
