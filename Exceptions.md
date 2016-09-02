@@ -50,7 +50,7 @@ public string ReadFile(string filePath)
 
 ```
 
-## Exception handling
+## Extensible exception handling
 
 There is package `Neptuo.Exceptions` for exception handling. The concepts are based on providing exception handlers based on exceptions and other filtering criteria. These structures and used in placed where we can't simply place `try-catch` blocks. Example:
 
