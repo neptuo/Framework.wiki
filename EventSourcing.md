@@ -4,7 +4,7 @@ In this package, state of the object is represented as stream of events that the
 
 ### Models
 
-Your application domain project should reference only `EventSourcing.Domains`.
+An application domain project should reference only `EventSourcing.Domains`.
 
 Package contains base class for domain objects, called `AggregateRoot`. An object of this type contains key for unique identification. Any change of its state is made by public methods which execute some logic and express new state by stream of events to be saved. 
 
@@ -34,3 +34,18 @@ To accomplish this requirement the event bus is implemented as background proces
 An implementation of `ICommandStore` is used for persisting all commands. Every time a command is passed to the `PersistenCommandDispatcher`, the instance of `ICommandStore` is used to save serialized instance of the command. 
 
 After the command is handled, the instance of `ICommandPublishingStore` is used to save an information about successful delivery. This way we can guarantee that any infrastructure exception or system failure doesn't abort command processing, because the application is reboot, the command is handled again.
+
+### Command handlers
+
+The command handlers are a thin mapping layer between aggregate root methods and commands. Their only responsibility is to load the instance of an aggregate root, call method on it and store back to storage. This process is wrapped in `AggregateRootCommandHandler<T>`. Command handling method can be simple as:
+
+```C#
+
+public Task HandleAsync(PayOrder command)
+{
+    return Execute(command.OrderKey, order => order.Pay(command.CardNumber));
+}
+
+```
+
+Any domain exception should inherit from `AggregateRootException`. There are properties for transferring AggregateKey, where the exception raised, and for CommandKey. This property is useful for pairing any domain exception with a key of the command that cause it. In a `Handle` method we can simply call `WithCommand(commandKey)` and then fluently `Execute(aggregateKey, (aggregate) => ...)` to decorate execution of a method on the aggregate with code, that fills CommandKey on any raised domain exception.
