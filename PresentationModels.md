@@ -51,6 +51,6 @@ These field views will be typically registered by field type, for example there 
 
 ### Validators
 
-Presentation models builds on [[Services.Validators]] and provides base classes for single field validators. This way you can register validators based on field type and metadata. 
+Presentation models builds on [[Validators]] and provides base classes for single field validators. This way you can register validators based on field type and metadata. 
 
 Field validators are executed on type based model, there is no need for binding UI state to model, field views can take role of the model value source and validation can executed directly on values from UI.
