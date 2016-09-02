@@ -1,4 +1,6 @@
-**Neptuo.Data.Sql** is concept for simple and thin SQL data layer. Here are some thoughts on design. Implementation is currently far away.
+**Neptuo.Data.Sql** is concept for simple and thin SQL data layer. 
+
+> Here are some thoughts on design. Implementation is currently far away.
 
 Library supports all database operations, from creating empty database, through selecting, inserting and updating existing data to migrations of schema changes.
 
