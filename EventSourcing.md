@@ -8,10 +8,10 @@ An application domain project should reference only `EventSourcing.Domains`.
 
 Package contains base class for domain objects, called `AggregateRoot`. An object of this type contains key for unique identification. Any change of its state is made by public methods which execute some logic and express new state by stream of events to be saved. 
 
-> NOTE: I'm not sure if this is true. Currently I think that commands should be part of the domain and so the only interaction by aggregates should be done by commands. If this is true, these methods for changing aggregate state should be internal and accessible only the command handlers placed in the domain project.
+> NOTE: I'm not sure if this is true. Currently I think that commands should be part of the domain and so the only interaction by aggregates should be done by commands. If this is true, these methods for changing aggregate state should be internal and accessible only by the command handlers placed in the domain project.
 > Aggregate can't implement directly command handlers because command handler must load aggregate from the storage.
 
-Persisting such an `AggregateRoot` is as simple as storing this stream of events to the undelaying storage. On the other hand, loading current state means loading all saved events associated to the instance of `AggregateRoot` and reapplying them on the fresh instance of a particular type. This two operations are implemented by `AggregateRootRepository`.
+Persisting such an `AggregateRoot` is as simple as storing this stream of events to the undelying storage. On the other hand, loading current state means loading all saved events associated to the instance of `AggregateRoot` and reapplying them on the fresh instance of a particular type. This two operations are implemented by `AggregateRootRepository`.
 
 ### Events
 
