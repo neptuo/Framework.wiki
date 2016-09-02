@@ -1,21 +1,76 @@
-**EventSourcing** is a set of implementation package for concepts defined in [[Commands]], [[Events]] and [[Models]] using full CQRS and ES. The root namespace of this package is Neptuo and implementation classes are placed in corresponding namespaces where contracts are placed.
+**EventSourcing** is a set of implementation packages for concepts defined in [[Commands]], [[Events]] and [[Models]] using full CQRS and ES principles. 
 
-In this package, state of the object is represented as stream of events that the object passed through. Using this approach your objects remain all of its history.
+> The root namespace of this package is Neptuo and implementation classes are placed in corresponding namespaces where contracts are placed.
 
-### Models
+In this package, and in the event sourcing pattern, state of the object is represented as stream of events that the object passed through. Using this approach your objects remain all of its history.
 
-An application domain project should reference only `EventSourcing.Domains`.
+### Models (aggregates & processes)
 
-Package contains base class for domain objects, called `AggregateRoot`. An object of this type contains key for unique identification. Any change of its state is made by public methods which execute some logic and express new state by stream of events to be saved. 
+> An application domain project should reference only `Neptuo.EventSourcing.Domains` project/package.
 
-> NOTE: I'm not sure if this is true. Currently I think that commands should be part of the domain and so the only interaction by aggregates should be done by commands. If this is true, these methods for changing aggregate state should be internal and accessible only by the command handlers placed in the domain project.
-> Aggregate can't implement directly command handlers because command handler must load aggregate from the storage.
+**AggregateRoot**. Aggregates are implemented through the interface `IAggregateRoot` and package contains base class, called `AggregateRoot`. An object of this type contains key for unique identification. Any change of its state is made by public (or internal) methods which execute business logic and express new state by stream of new events. 
 
-Persisting such an `AggregateRoot` is as simple as storing this stream of events to the undelying storage. On the other hand, loading current state means loading all saved events associated to the instance of `AggregateRoot` and reapplying them on the fresh instance of a particular type. This two operations are implemented by `AggregateRootRepository`.
+> These business methods can be either public or internal. This is based on the intended interaction with aggregate roots. 
+
+> One approach is to define all public interactions with the domain through set of commands and place these commands in the some project as aggregate roots. Here we can define whole aggregate roots as internal describe all inputs as commands and outputs as events. No one outside of the domain knows anything about aggregates.
+
+> Another approach is to make aggregates public and use commands only from the client projects (web, desktop applications).
+
+When extending `AggregateRoot`, business method can use `Publish` method to push new events. This method enqueues the events in the list of events for saving and also applies it to the appropriate `Handle` method. As mentioned above, aggregate state described as stream of events, so business methods only evaluates parameters and creates new events. These events are then passed to the `Handle` methods with concrete event type.
+
+Persisting instance of an `AggregateRoot` is as simple as storing stream of (new) events to the underlying storage. On the other hand, loading current state means loading all saved events associated with key of the `AggregateRoot` and reapplying them on a fresh instance of a particular aggregate type. This two operations are implemented int the `AggregateRootRepository<T>`.
+
+**ProcessRoot**. Aggregates can interact with other aggregates, nor they can schedule another operations. To solve these needs, CQRS comes with _processes_ or _sagas_. This pattern is implemented through `ProcessRoot` (and `ProcessRootRepository<T>`) which extends `AggregateRoot` with methods for scheduling new commands. These commands can internal in domains, where there is no reason to be published from outside of the domain. These commands scheduled after saving and publishing new events
+
+> **Keys**. Aggregates (and Processes) are identified by the property `Key` which is of type `IKey`. All events has property `AggregateKey` which identifies where the event was created. Using `AggregateKey.Type` can be found the of the aggregate the event belongs to.
+
+> It is suitable to name events that it contains name of the aggregate, where it belongs. So, all events for aggregate `Order` should be named like `OrderCreated`, `OrderPayed` or `OrderCancelled`.
+
+An example aggregate could look this way:
+
+```C#
+
+public class Order : AggregateRoot, IEventHandler<OrderCreated>, IEventHandler<OrderPayed>
+{
+    public DateTime CreatedAt { get; private set; }
+    public bool IsPayed { get; private set; }
+
+    // This constructor is used to load existing state to the fresh instance of the Order.
+    public Order(IKey key, IEnumerable<IEvent> events)
+        : base(key, events)
+    { }
+
+    public Order()
+    {
+        Publish(new OrderCreated(Key, DateTime.Now));
+    }
+
+    Task IEventHandler<OrderCreated>.HandleAsync(OrderCreated payload)
+    {
+        CreatedAt = payload.CreatedAt;
+    }
+
+    public void Pay()
+    {
+        if (IsPayed)
+            throw new OrderAlreadPayedException();
+
+        Publish(new OrderPayed());
+    }
+
+    Task IEventHandler<OrderPayed>.HandleAsync(OrderPayed payload)
+    {
+        IsPayed = true;
+    }
+}
+
+```
 
 ### Events
 
-This part is dedicated to implementation of [[Events]]. As described in the above section, application state is described as a stream of events. To let other parts of an application know about changes, we need to publish the events on an event bus. Also, this publishing must follow ACID of transactions with the repository save operation. 
+This part is dedicated to implementation of [[Events]]. As described in the above section, application state is described as a stream of events. To let other parts of an application (read models or processes) know about changes, we need to publish the events on an event bus. Also, this publishing must follow ACID of transactions with the repository save operation. 
+
+All events used to describe state of the domain must implementant `IEvent`, also it is suitable to inherit from base class `Event`, because infrastructure can set properties like `AggregateKey` and `Version` automatically in the `Publish` method of the aggregate.
 
 **Components used by persistent implementation of event delivery**
 
