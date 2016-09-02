@@ -20,7 +20,7 @@ When extending `AggregateRoot`, business method can use `Publish` method to push
 
 Persisting instance of an `AggregateRoot` is as simple as storing stream of (new) events to the underlying storage. On the other hand, loading current state means loading all saved events associated with key of the `AggregateRoot` and reapplying them on a fresh instance of a particular aggregate type. This two operations are implemented int the `AggregateRootRepository<T>`.
 
-**ProcessRoot**. Aggregates can interact with other aggregates, nor they can schedule another operations. To solve these needs, CQRS comes with _processes_ or _sagas_. This pattern is implemented through `ProcessRoot` (and `ProcessRootRepository<T>`) which extends `AggregateRoot` with methods for scheduling new commands. These commands can internal in domains, where there is no reason to be published from outside of the domain. These commands scheduled after saving and publishing new events
+**ProcessRoot**. Aggregates can't interact with other aggregates, nor they can schedule another operations. To solve these needs, CQRS comes with _processes_ or _sagas_. This pattern is implemented through `ProcessRoot` (and `ProcessRootRepository<T>`) which extends `AggregateRoot` with methods for scheduling new commands. These commands can internal in domains, where there is no reason to be published from outside of the domain. These commands scheduled after saving and publishing new events
 
 > **Keys**. Aggregates (and Processes) are identified by the property `Key` which is of type `IKey`. All events has property `AggregateKey` which identifies where the event was created. Using `AggregateKey.Type` can be found the of the aggregate the event belongs to.
 
@@ -30,7 +30,9 @@ An example aggregate could look this way:
 
 ```C#
 
-public class Order : AggregateRoot, IEventHandler<OrderCreated>, IEventHandler<OrderPayed>
+public class Order : AggregateRoot, 
+    IEventHandler<OrderCreated>, 
+    IEventHandler<OrderPayed>
 {
     public DateTime CreatedAt { get; private set; }
     public bool IsPayed { get; private set; }
