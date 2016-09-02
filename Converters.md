@@ -35,7 +35,7 @@ Calling the static class `Converts` can be in application replaced basing around
 
 ### Implementing custom converter
 
-When implementing custom converter, you can choose from two interfaces. The base contract from converter is defined by non-generic `IConverter`, which defines method `TryConvertGeneral` that is called when non-generic conversion is required, for e.g.:
+When implementing custom converter, you can choose from two interfaces. The base contract fom converter is defined by non-generic `IConverter`, which defines method `TryConvertGeneral` that is called when non-generic conversion is required, for e.g.:
 
 ```C#
 
