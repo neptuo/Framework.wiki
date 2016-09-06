@@ -107,4 +107,4 @@ public Task HandleAsync(PayOrder command)
 
 Any domain exception should inherit from `AggregateRootException`. There are properties for transferring AggregateKey, where the exception raised, and for CommandKey. This property is useful for pairing any domain exception with a key of the command that cause it. In a `Handle` method we can simply call `WithCommand(commandKey)` and then fluently `Execute(aggregateKey, (aggregate) => ...)` to decorate execution of a method on the aggregate with code, that fills CommandKey on any raised domain exception.
 
-Command persistent delivery doesn't require decorating handlers with `IdentifierAttribute` (as with event handlers). As each command can has only one handler, this is automatically handled by the `PersistentCommandDispatcher` and instance of `ICommandPublishingStore` that is passed in.
+Command persistent delivery doesn't require decorating handlers with `IdentifierAttribute` (as with event handlers). As each command can has only one handler, persistent delivery is automatically handled by the `PersistentCommandDispatcher` and instance of `ICommandPublishingStore` that is passed in.
