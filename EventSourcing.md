@@ -90,7 +90,7 @@ To accomplish this requirement the event bus is implemented as background proces
 
 An implementation of `ICommandStore` is used for persisting all commands. Every time a command is passed to the `PersistenCommandDispatcher`, the instance of `ICommandStore` is used to save serialized instance of the command. 
 
-After the command is handled, the instance of `ICommandPublishingStore` is used to save an information about successful delivery. This way we can guarantee that any infrastructure exception or system failure doesn't abort command processing, because the application is reboot, the command is handled again.
+After the command is handled, the instance of `ICommandPublishingStore` is used to save an information about successful delivery. This way we can guarantee that any infrastructure exception or system failure doesn't abort command processing, because when the application is rebooted, the command is handled again.
 
 ### Command handlers
 
