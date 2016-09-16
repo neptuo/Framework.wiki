@@ -45,11 +45,11 @@ When feature library is designed, contracts and 'default' implementations, those
 
 **Compilation to javascript**
 
-Most of the projects are also compiled to javascript using [SharpKit](http://sharpkit.net/). This compilation is modified by [[SharpKit.Exugin|SharpKit.Exugin]] and `Neptuo.build.targets`. 
+Most of the projects are also compiled to javascript using [SharpKit](http://sharpkit.net/). This compilation is modified by [SharpKit.UnobtrusiveFeatures](https://github.com/maraf/SharpKit.UnobtrusiveFeatures) and `Neptuo.build.targets`. 
 
 This way, we can shared most utils between server and client development. Non of the projects references SharpKit libraries, so only smooth integration is done. Compilation is realized by `Exugin` XML configuration placed in project root.
 
-Javascript files will be released in separate nuget package with suffix javascript, for e.g.: `Neptuo.Validators.javascript`.
+Javascript files will be released in separate nuget package with suffix js, for e.g.: `Neptuo.Validators.js`.
 
 **Neptuo.build.targets**
 
