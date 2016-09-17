@@ -1,4 +1,4 @@
-**Behaviors** provides abstractions and base classes for implementing custom interception. Such interception is used in pipelines for [[Services.Jobs|Services.Jobs]], [[Services.Commands|Services.Commands]] and also in [WebStack](../../WebStack). Behavior selection is based on implemented interfaces or used attributes and this selection can done be runtime reflection, manual implementation or dynamically compiled tiny proxy.
+**Behaviors** provides abstractions and base classes for implementing custom interception. Such interception is used in pipelines for [[Jobs|Jobs]], [[Commands|Commands]] and also in [WebStack](../../WebStack). Behavior selection is based on implemented interfaces or used attributes and this selection can done be runtime reflection, manual implementation or dynamically compiled tiny proxy.
 
 ### Behavior selection
 
