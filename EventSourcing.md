@@ -1,4 +1,4 @@
-**EventSourcing** defines there NuGet packages:
+EventSourcing defines there NuGet packages:
 
 **Neptuo.EventSourcing.Domains** for modeling domain (aggregates, events & commands).
 * [Neptuo.Events](Events)
