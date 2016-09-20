@@ -9,6 +9,7 @@ The list below shows most of them, those with name in parenthesis are placed in 
 * [[Compilers|Compilers]]
 * [[Converters|Converters]]
 * [[Events|Events]] (Neptuo.Events)
+* [[EventSourcing|EventSourcing]] (Neptuo.EventSourcing)
 * [[Exceptions|Exceptions]]
 * [[FileSystems|FileSystems]] (Neptuo.FileSystems)
 * [[Identifiers|Identifiers]]
