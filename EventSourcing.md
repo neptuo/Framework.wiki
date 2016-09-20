@@ -1,3 +1,29 @@
+## Packages
+
+**Neptuo.EventSourcing.Domains** for modeling domain (aggregates, events & commands).
+* [Neptuo.Events](Events)
+* [Neptuo.Models](Models)
+
+**Neptuo.EventSourcing** for command and event delivery (hosting infrastructure).
+** [Neptuo.Commands](Commands)
+* [Neptuo.Exceptions](Exceptions)
+* [Neptuo.Formatters](Formatters)
+
+**Neptuo.EventSourcing.Formatters.Composite** for serializing/deserializing events/commands using composite formatters.
+
+**Neptuo.EventSourcing.Formatters.Composite.Json** for serializing/deserializing to the JSON.
+
+
+## Content
+
+* [Models (aggregates & processes)](#models-aggregates--processes)
+* [Events](#events)
+* [Commands](#commands)
+* [Command handlers](#command-handlers)
+* [Formatters](#formatters)
+
+## Overview
+
 **EventSourcing** is a set of implementation packages for concepts defined in [[Commands]], [[Events]] and [[Models]] using full CQRS and ES principles. 
 
 > The root namespace of this package is Neptuo and implementation classes are placed in corresponding namespaces where contracts are placed.
