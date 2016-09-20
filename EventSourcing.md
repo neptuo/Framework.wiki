@@ -108,3 +108,36 @@ public Task HandleAsync(PayOrder command)
 Any domain exception should inherit from `AggregateRootException`. There are properties for transferring AggregateKey, where the exception raised, and for CommandKey. This property is useful for pairing any domain exception with a key of the command that cause it. In a `Handle` method we can simply call `WithCommand(commandKey)` and then fluently `Execute(aggregateKey, (aggregate) => ...)` to decorate execution of a method on the aggregate with code, that fills CommandKey on any raised domain exception.
 
 Command persistent delivery doesn't require decorating handlers with `IdentifierAttribute` (as with event handlers). As each command can has only one handler, persistent delivery is automatically handled by the `PersistentCommandDispatcher` and instance of `ICommandPublishingStore` that is passed in.
+
+### Formatters
+
+The `IFormatter` is in the heart of the EventSourcing. Any implementation of `IFormatter` can be used, but `CompositeTypeFormatter` is best suited, because it supports versioned events/commands and has support for metadata defined in the envelope.
+
+When using `CompositeTypeFormatter` we should use different instance for events and different for commands. This is because of different internal properties (defined on `Command` and `Event` default implementations). It supports skipping these properties in the constructor of events. 
+
+```C#
+
+public class OrderCreated : Event
+{
+    public OrderCreated()
+    { .... }
+}
+
+```
+
+The event class should in fact define constructor which takes `version` and `aggregateKey`, which will be used during the deserialization. 
+
+This behavior is encapsulated in the `CompositeEventFormatter` (and `CompositeCommandFormatter`). So no special deserialization constructor is needed.
+
+**Converters and event/command serialization to the JSON **. Events and commands can contain properties of any type, but for each type, there must be registered converter in the `Converts.Repository` between the type and the `JToken` (from the Newtonsoft.Json).
+
+```C#
+Converts.Repository
+    .AddJsonEnumSearchHandler()
+    .AddJsonObjectSearchHandler()
+    .AddJsonPrimitivesSearchHandler()
+    .AddJsonKey()
+    .AddJsonTimeSpan();
+```
+
+The `Neptuo.EventSourcing.Formatters.Composite.Json` packages comes with a bunch of useful converters. Also, there is source code of how to implement such a converter. With this registration is the bootstrap of the application, you can use properties of type any enum, `GuidKey`, `StringKey` and these keys in properties of type `IKey`. Then some primitive types like `int`, `long`, `double`, `float`, `string`, `bool`, `decimal`, `DateTime`, `TimeSpan`, `Uri` and nullable types of these.
