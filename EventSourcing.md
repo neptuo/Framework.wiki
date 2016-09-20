@@ -5,7 +5,7 @@
 * [Neptuo.Models](Models)
 
 **Neptuo.EventSourcing** for command and event delivery (hosting infrastructure).
-** [Neptuo.Commands](Commands)
+* [Neptuo.Commands](Commands)
 * [Neptuo.Exceptions](Exceptions)
 * [Neptuo.Formatters](Formatters)
 
