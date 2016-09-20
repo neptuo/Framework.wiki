@@ -120,16 +120,18 @@ When using `CompositeTypeFormatter` we should use different instance for events 
 public class OrderCreated : Event
 {
     public OrderCreated()
-    { .... }
+    { ... }
 }
 
 ```
 
-The event class should in fact define constructor which takes `version` and `aggregateKey`, which will be used during the deserialization. 
+The event class should in fact define constructor which takes (in addition to the standard event parameters) `version` and `aggregateKey` and this constructor will be used during the deserialization. 
 
 This behavior is encapsulated in the `CompositeEventFormatter` (and `CompositeCommandFormatter`). So no special deserialization constructor is needed.
 
-**Converters and event/command serialization to the JSON **. Events and commands can contain properties of any type, but for each type, there must be registered converter in the `Converts.Repository` between the type and the `JToken` (from the Newtonsoft.Json).
+#### Converters and event/command serialization to the JSON
+
+Events and commands can contain properties of any type, but for each type, there must be registered converter in the `Converts.Repository` between the type and the `JToken` (from the [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json)).
 
 ```C#
 Converts.Repository
@@ -140,4 +142,8 @@ Converts.Repository
     .AddJsonTimeSpan();
 ```
 
-The `Neptuo.EventSourcing.Formatters.Composite.Json` packages comes with a bunch of useful converters. Also, there is source code of how to implement such a converter. With this registration is the bootstrap of the application, you can use properties of type any enum, `GuidKey`, `StringKey` and these keys in properties of type `IKey`. Then some primitive types like `int`, `long`, `double`, `float`, `string`, `bool`, `decimal`, `DateTime`, `TimeSpan`, `Uri` and nullable types of these.
+The `Neptuo.EventSourcing.Formatters.Composite.Json` and `Neptuo.Formatters.Composite.Json` packages comes with a bunch of useful converters. Also, there is source code of how to implement such a converter. 
+
+With this registration is the bootstrap of the application, you can use properties of any `enum` type, `GuidKey`, `StringKey` and these keys in the properties of type `IKey`. 
+
+Then some primitive types like `int`, `long`, `double`, `float`, `string`, `bool`, `decimal`, `DateTime`, `TimeSpan`, `Uri` and nullable versions of these types.
