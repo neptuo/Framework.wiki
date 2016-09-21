@@ -21,6 +21,7 @@ EventSourcing defines there NuGet packages:
 * [Commands](#commands)
 * [Command handlers](#command-handlers)
 * [Formatters](#formatters)
+* [Rebuilding read-models](#rebuilding-read-models)
 
 ## Overview
 
@@ -173,3 +174,11 @@ The `Neptuo.EventSourcing.Formatters.Composite.Json` and `Neptuo.Formatters.Comp
 With this registration is the bootstrap of the application, you can use properties of any `enum` type, `GuidKey`, `StringKey` and these keys in the properties of type `IKey`. 
 
 Then some primitive types like `int`, `long`, `double`, `float`, `string`, `bool`, `decimal`, `DateTime`, `TimeSpan`, `Uri` and nullable versions of these types.
+
+### Rebuilding read-models
+
+When we introduce new read model, we need to re-apply all events on it. Not really all events, but all that the model is subscribed at. To accomplish this the package `EventSourcing` introduces service `Rebuilder` (in the `Neptuo.ReadModels` namespace). It is simple component that takes instance of `IEventRebuilderStore`, as source of the truth (= events). Than we can register any number of event handler, as it implements `IEventHandlerCollection`. When everything is set up, we can call `RunAsync` to apply events on handlers.
+
+Under the hood to finds all event types for which passed handlers implements `IEventHandler`. Then it asks underlying event to load all events of those types and apply them on handlers.
+
+In addition we can call `AddAggregateVersionFilter` to filter out some concrete aggregates or older events raised on them.
