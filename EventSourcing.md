@@ -7,6 +7,7 @@ Table of content
 * [Command handlers](#command-handlers)
 * [Formatters](#formatters)
 * [Rebuilding read-models](#rebuilding-read-models)
+* [Snapshots](#snapshots)
 
 ## Packages
 
@@ -186,3 +187,20 @@ When we introduce new read model, we need to re-apply all events on it. Not real
 Under the hood to finds all event types for which passed handlers implements `IEventHandler`. Then it asks underlying event to load all events of those types and apply them on handlers.
 
 In addition we can call `AddAggregateVersionFilter` to filter out some concrete aggregates or older events raised on them.
+
+### Snapshots
+
+Snapshot is a memento created from current aggregate/process state. It's purpose is to act as a cheap-to-load cache of an aggregate/process. It is bound to the concrete version of aggregate/process.
+
+When loading aggregate with snapshot, only the newer events are re-applied. Strategies for snapshot frequency can vary based on the aggregate type. We can even use strategy that creates snapshots after every command, in such a case the event store is only a 'backup' for the aggregate state. Snapshots are considered as a cache, so loosing snapshot must not be critical for the application.
+
+To make aggregate root snapshot compatible, we must define constructor which takes `IKey`, `ISnapshot` and `IEnumerable<IEvent>`. The additional parameter is the instance of the snapshot, which is applied to the method `LoadSnapshot` from the base class `AggregateRoot` and this method must be overridden in the concrete aggregate/process. Then, we need to create `ISnapshotProvider` which is responsible of creating snapshot instance. It is used by the infrastructure right after persisting events to the store.
+
+After snapshot is created, it is passed to the `ISnapshotStore` which is responsible of saving it the storage, and, then in the aggregate loading phase, loading the snapshot back.
+
+To summarize it, four things must be done to support snapshots:
+
+* Define constructor in the aggregate/process which takes instance of the snapshot.
+* Override `LoadSnapshot` method in the aggregate/process.
+* Provide implementation of `ISnapshotProvider` as a service for creating instances of snapshots.
+* Provide implementation of `ISnapshotStore` for saving and load snapshot instances.
