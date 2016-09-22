@@ -1,4 +1,16 @@
-EventSourcing defines there NuGet packages:
+Table of content
+
+* [Packages](#packages)
+* [Models (aggregates & processes)](#models-aggregates--processes)
+* [Events](#events)
+* [Commands](#commands)
+* [Command handlers](#command-handlers)
+* [Formatters](#formatters)
+* [Rebuilding read-models](#rebuilding-read-models)
+
+## Packages
+
+EventSourcing defines these NuGet packages (with dependencies):
 
 **Neptuo.EventSourcing.Domains** for modeling domain (aggregates, events & commands).
 * [Neptuo.Events](Events)
@@ -10,18 +22,10 @@ EventSourcing defines there NuGet packages:
 * [Neptuo.Formatters](Formatters)
 
 **Neptuo.EventSourcing.Formatters.Composite** for serializing/deserializing events/commands using composite formatters.
+* [Neptuo.Formatters.Composite](Formatters)
 
 **Neptuo.EventSourcing.Formatters.Composite.Json** for serializing/deserializing to the JSON.
-
-
-## Content
-
-* [Models (aggregates & processes)](#models-aggregates--processes)
-* [Events](#events)
-* [Commands](#commands)
-* [Command handlers](#command-handlers)
-* [Formatters](#formatters)
-* [Rebuilding read-models](#rebuilding-read-models)
+* [Neptuo.Formatters.Composite.Json](Formatters)
 
 ## Overview
 
