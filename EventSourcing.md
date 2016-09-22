@@ -192,7 +192,9 @@ In addition we can call `AddAggregateVersionFilter` to filter out some concrete 
 
 Snapshot is a memento created from current aggregate/process state. It's purpose is to act as a cheap-to-load cache of an aggregate/process. It is bound to the concrete version of aggregate/process.
 
-When loading aggregate with snapshot, only the newer events are re-applied. Strategies for snapshot frequency can vary based on the aggregate type. We can even use strategy that creates snapshots after every command, in such a case the event store is only a 'backup' for the aggregate state. Snapshots are considered as a cache, so loosing snapshot must not be critical for the application.
+When loading aggregate with snapshot, only the newer events are re-applied. So the snapshot must hold the whole state of the aggregate/process.
+
+Strategies for snapshot taking frequency can vary based on the aggregate type. We can even use strategy that creates snapshots after every command, in such a case the event store is only a 'backup' for the aggregate state. Snapshots are considered as a cache, so loosing snapshot must not be critical for the application.
 
 To make aggregate root snapshot compatible, we must define constructor which takes `IKey`, `ISnapshot` and `IEnumerable<IEvent>`. The additional parameter is the instance of the snapshot, which is applied to the method `LoadSnapshot` from the base class `AggregateRoot` and this method must be overridden in the concrete aggregate/process. Then, we need to create `ISnapshotProvider` which is responsible of creating snapshot instance. It is used by the infrastructure right after persisting events to the store.
 
