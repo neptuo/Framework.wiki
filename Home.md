@@ -12,6 +12,7 @@ The list below shows most of them, those with name in parenthesis are placed in 
 * [[EventSourcing|EventSourcing]] (Neptuo.EventSourcing)
 * [[Exceptions|Exceptions]]
 * [[FileSystems|FileSystems]] (Neptuo.FileSystems)
+* [[Formatters|Formatters]] (Neptuo.Formatters)
 * [[Identifiers|Identifiers]]
 * [[Jobs|Jobs]] (Neptuo.Jobs)
 * [[Localization|Localization]]
@@ -32,8 +33,6 @@ The list below shows most of them, those with name in parenthesis are placed in 
 And some proposals for the future.
 
 * [[Data.Sql|Data.Sql]] (Neptuo.Data.Sql)
-* [[Formatters|Formatters]] (Neptuo.Formatters)
-* [[EventSourcing|EventSourcing]] (Neptuo.EventSourcing)
 
 **Neptuo**
 
