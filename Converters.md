@@ -48,3 +48,7 @@ This method requires boxing and unboxing for primitive types and can be slower. 
 ### Searching for converter
 
 As in all such components, `IConverterRepository` provides ability to register delegate that will be called, when converter was not found. This delegate takes source and target types and should provide `IConverter`. If it does, this converter will be registered as converter from source to target type.
+
+### Using context of conversion
+
+An implementation of `IConverter` can define its source type as `IConverterContext<T>` where `T` is the real source type. With context, we can use `IConverterRepository` to compose the conversion. This way we can develop a `list converter` where each it is converted by `item converter`.
