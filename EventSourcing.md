@@ -112,6 +112,8 @@ To accomplish this the `AggregateRootRepository` uses `IEventStore` to save even
 
 The implementation of `IEventStore` should store events for two purposes. The first is the permanent application state. The second is for persistent delivery to the handlers decorated with `IdentifierAttribute`. If the application crashes during publishing events, than after rebooting this temporal store is process using `IEventPublishingStore` and events are published to the remaining handlers. The value passed to `IdentifierAttribute` must be unique in the scope of the an application, so `GUID` is ideal candidate.
 
+> After application restart, events are delivered only to handlers decorated with `[Identifier]` attribute.
+
 To accomplish this requirement the event bus is implemented as background process that has shared queue for storing and processing all events. Also there is a persistent storage where is saved for each event a list of handlers that was successfully fired. If the application crashes in the middle of publishing events, on next startup this storage is read through and checked if there are some events that weren't distributed to all handlers.
 
 ### Commands
