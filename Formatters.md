@@ -4,8 +4,8 @@
 
 Beside these simple wrapper implementations there is implementation called `Composite` which supports versioned processing. Any object can evolve from initial version to some bigger (or different) version, but serializer and deserializer will support loading and storing older versions from current type version. 
 
-For serializing and deserializing objects using composite formatter, you can choose from two options. The first is to implement `ICompositeModel` and load and save object state manually. The second one is to use one the model definition providers and let the infrastructure serialize and deserialize your types. This option is based assigning properties and constructor to a version of the type. A current version of the object is determined by specially marked property. 
-You can describe sub model in two ways, using fluent interface or attributes (in demos here I will use attributes). 
+For serializing and deserializing objects using composite formatter, you can choose from two options. The first is to implement `ICompositeModel` and load and save object state manually. The second one is to use one of the model definition providers and let the infrastructure serialize and deserialize your types. This option is based on assigning properties and constructor to a version of the type. A current version of the object is determined from specially marked property. 
+You can describe such model in two ways, using fluent interface or attributes (in demos here we will use attributes). 
 
 The simplest composite model can be:
 
@@ -21,7 +21,7 @@ public class SingleModel
 }
 ```
 
-Here you have one version which is created by constructor with `fullName` and which has single property `FullName`. 
+Here you have one version which is created by constructor with `fullName` and which has single property `FullName`. This mode is based on conventions where property count must match constructor parameter count. Properties are matched to constructor parameters by name, so these names must (case-insensitively) match.
 
 ```C#
 /// <summary>
@@ -32,6 +32,7 @@ public class SingleVersion
 {
     [CompositeVersion]
     public int Version { get; private set; }
+
     public string FullName { get; private set; }
 
     /// <summary>
@@ -49,6 +50,8 @@ public class SingleVersion
 ```
 
 This model still has single version, but explicitly marks constructor that should be used and also defines property that determines current version.
+
+The attribute `[CompositeConstructor]` is required because the type defines more than one constructor. Properties are still matched by name to contructor parameters.
 
 ```C#
 /// <summary>
