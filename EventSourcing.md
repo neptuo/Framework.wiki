@@ -178,7 +178,7 @@ Converts.Repository
 
 The `Neptuo.EventSourcing.Formatters.Composite.Json` and `Neptuo.Formatters.Composite.Json` packages comes with a bunch of useful converters. Also, there is source code of how to implement such a converter. 
 
-With this registration is the bootstrap of the application, you can use properties of any `enum` type, `GuidKey`, `StringKey` and these keys in the properties of type `IKey`. 
+With this registration in the bootstrap of the application, you can use properties of any `enum` type, `GuidKey`, `StringKey` and these keys in the properties of type `IKey`. 
 
 Then some primitive types like `int`, `long`, `double`, `float`, `string`, `bool`, `decimal`, `DateTime`, `TimeSpan`, `Uri` and nullable versions of these types.
 
